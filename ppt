@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数字中的十四五：养老服务改革成效信息图表</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', 'Noto Sans SC', sans-serif;
+            background-color: #F7F7F7;
+        }
+
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Inter', 'Noto Sans SC', sans-serif;
+            font-weight: 700;
+        }
+        
+        h2 {
+            color: #00449E;
+        }
+
+        .kpi-number {
+            font-family: 'Inter', sans-serif;
+            font-weight: 900;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        
+        .chart-container-horizontal {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 500px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container-horizontal {
+                height: 450px;
+            }
+        }
+
+        .chart-container-radar {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 450px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container-radar {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto max-w-6xl p-6 md:p-10 text-center">
+            <h1 class="text-3xl md:text-5xl font-display" style="color: #00449E;">数字中的“十四五”</h1>
+            <p class="text-lg md:text-2xl" style="color: #118AB2;">基层养老服务改革成效调查报告</p>
+        </div>
+    </header>
+
+    
+    <main class="container mx-auto max-w-6xl p-4 md:p-8">
+
+        
+        <section id="intro" class="mb-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-center">
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <div class="kpi-number text-6xl" style="color: #00449E;">18.70%</div>
+                    <p class="text-lg mt-2">第七次人口普查中60岁及以上人口占比 (2.64亿)</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <div class="kpi-number text-6xl" style="color: #118AB2;">215份</div>
+                    <p class="text-lg mt-2">本次调研回收的有效问卷总数 (来自老人、家属及护工)</p>
+                </div>
+            </div>
+            <p class="text-lg text-center mt-8">
+                2025年是“十四五”规划的收官之年。我们以成都市“蓉城康养美邸舒养之家”为样本，通过实地调研，旨在以数据剖析“十四五”期间基层养老服务的真实图景，总结成效与挑战。
+            </p>
+        </section>
+
+        
+        <section id="sample" class="mb-12">
+            <h2 class="text-3xl font-display text-center mb-8">调研样本速写：蓉城康养美邸舒养之家</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <div class="bg-white p-6 rounded-lg shadow-lg flex flex-col justify-between">
+                    <h3 class="text-2xl font-display text-center mb-4">入住老人画像 (n=100)</h3>
+                    <div class="chart-container" style="height: 300px; max-height: 300px;">
+                        <canvas id="elderlyProfileChart"></canvas>
+                    </div>
+                    <p class="text-center mt-4 text-base">
+                        调研样本显示，入住老人平均年龄高达81.3岁，其中女性占62%。<strong style="color: #FF6B6B;">75%为失能/半失能老人</strong>，这表明机构养老的核心功能已转向专业照护。
+                    </p>
+                </div>
+
+                
+                <div class="bg-white p-6 rounded-lg shadow-lg flex flex-col justify-between">
+                    <h3 class="text-2xl font-display text-center mb-4">一线护工画像 (n=30)</h3>
+                    <div class="chart-container" style="height: 300px; max-height: 300px;">
+                        <canvas id="staffProfileChart"></canvas>
+                    </div>
+                    <p class="text-center mt-4 text-base">
+                        护工平均年龄48.5岁，90%为女性。<strong style="color: #FFD166;">70%为高中及以下学历</strong>，从业5年以上的资深护工仅占15%，队伍的专业化和稳定性面临挑战。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="positive" class="mb-12">
+            <h2 class="text-3xl font-display text-center mb-8">正：改革的成效与进步</h2>
+            <p class="text-lg text-center max-w-4xl mx-auto mb-8">
+                在“十四五”政策推动下，基层养老服务在供给能力、专业化和医养结合等方面取得了显著成效。数据表明，政策方向精准切中了社会需求。
+            </p>
+
+            <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+                <h3 class="text-2xl font-display text-center mb-4">老人满意度调查 (平均分/5分)</h3>
+                <p class="text-center mb-4">
+                    在老人满意度调查中，硬件设施和员工服务获得了最高分，体现了“十四五”期间对基础设施投入和专业培训的重视。
+                </p>
+                <div class="chart-container-horizontal">
+                    <canvas id="satisfactionChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+                <h3 class="text-2xl font-display text-center mb-4">家属选择养老院的首要原因 (n=85, 多选)</h3>
+                <p class="text-center mb-4">
+                    <strong style="color: #06D6A0;">高达72%的家属</strong>看重专业的医疗护理能力。这充分证明，“医养结合”政策已成为吸引用户的第一核心要素，改革成效显著。
+                </p>
+                <div class="chart-container-horizontal">
+                    <canvas id="familyReasonsChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="negative" class="mb-12">
+            <h2 class="text-3xl font-display text-center mb-8">反：存在的问题与挑战</h2>
+            <p class="text-lg text-center max-w-4xl mx-auto mb-8">
+                尽管成绩斐然，但数据也揭示了改革中亟待解决的深层次矛盾，主要集中在人才、成本和政策协同上。
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <div class="bg-white p-6 rounded-lg shadow-lg flex flex-col">
+                    <h3 class="text-2xl font-display text-center mb-4">挑战1：护理人才队伍的“软肋”</h3>
+                    <div class="text-center my-4">
+                        <div class="kpi-number text-6xl" style="color: #FF6B6B;">46.7%</div>
+                        <p class="text-lg mt-2">护工在未来一年的预估流失率</p>
+                    </div>
+                    <p class="text-center mb-4">
+                        护工平均月薪5250元（远低于市平工资8500元），周工作长达56小时。高流失率的背后是薪酬、负荷、认同感之间的严重失衡。
+                    </p>
+                    <div class="chart-container-radar">
+                        <canvas id="staffCrisisChart"></canvas>
+                    </div>
+                </div>
+
+                
+                <div class="space-y-8">
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <h3 class="text-2xl font-display text-center mb-4">挑战2：普惠性服务的结构性矛盾</h3>
+                        <div class="text-center my-4">
+                            <div class="kpi-number text-6xl" style="color: #FF6B6B;">3.40 / 5</div>
+                            <p class="text-lg mt-2">老人对“收费合理性”的满意度评分 (最低项)</p>
+                        </div>
+                        <p class="text-center">
+                            院长访谈表明，<strong style="color: #FFD166;">人力成本占总支出60%以上</strong>。刚性成本上涨与普惠性服务要求形成“夹心饼干”困境，高质量与可负担难以兼得。
+                        </p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <h3 class="text-2xl font-display text-center mb-4">挑战3：医养结合的“最后一公里”</h3>
+                        <p class="text-center mb-6">
+                            访谈揭示，医保报销是核心“堵点”。由于制度壁垒，老人在养老院内的医疗服务无法直接结算，极大阻碍了医养的深度融合。
+                        </p>
+                        <div class="flex flex-col items-center space-y-2">
+                            <div class="bg-blue-100 p-4 rounded-lg shadow text-center w-full max-w-xs">养老机构内的老人</div>
+                            <div class="text-4xl" style="color: #118AB2;">&darr;</div>
+                            <div class="bg-yellow-100 p-4 rounded-lg shadow text-center w-full max-w-xs">需要非紧急医疗服务</div>
+                            <div class="text-4xl" style="color: #FF6B6B;">&darr;</div>
+                            <div class="bg-red-100 p-4 rounded-lg shadow-lg border-2 border-red-400 text-center w-full max-w-xs">
+                                <h4 class="font-bold text-red-700">堵点：医保无法直接结算</h4>
+                                <p class="text-sm">家属需自行前往医院报销，流程繁琐</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <h3 class="text-2xl font-display text-center mb-4">挑战4：人文关怀的相对滞后</h3>
+                         <div class="text-center my-4">
+                            <div class="kpi-number text-6xl" style="color: #FFD166;">3.91 / 5</div>
+                            <p class="text-lg mt-2">老人对“文化娱乐活动”的满意度评分 (次低项)</p>
+                        </div>
+                        <p class="text-center">
+                            访谈中老人反映活动形式单一，“觉得闷”。服务“重物质、轻精神”的倾向明显，个性化精神需求未被满足。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="synthesis" class="mb-8">
+            <h2 class="text-3xl font-display text-center mb-8">合：对策与“十五五”展望</h2>
+            <p class="text-lg text-center max-w-4xl mx-auto mb-8">
+                “十四五”的经验证明了顶层设计与基层实践的结合。展望“十五五”，必须聚焦核心矛盾，推动养老服务从“有没有”转向“好不好”。
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-lg border-t-4" style="border-color: #00449E;">
+                    <h3 class="text-xl font-display mb-2">1. 深化供给侧改革</h3>
+                    <p>大力发展普惠型养老，补贴从“补砖头”转向“补人头”，将选择权交给消费者。</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg border-t-4" style="border-color: #118AB2;">
+                    <h3 class="text-xl font-display mb-2">2. 实施人才战略</h3>
+                    <p>建立与市场接轨的薪酬体系，打通职业发展通道，提升护工的社会地位与职业认同。</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg border-t-4" style="border-color: #06D6A0;">
+                    <h3 class="text-xl font-display mb-2">3. 推动医养深度融合</h3>
+                    <p>破除体制机制壁垒，打通医保支付堵点，推广“嵌入式”医疗服务，培养复合型人才。</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg border-t-4" style="border-color: #FFD166;">
+                    <h3 class="text-xl font-display mb-2">4. 坚持人文与科技并重</h3>
+                    <p>发展个性化精神文化服务，树立“科技向善”理念，让科技成为增进福祉的温暖工具。</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white mt-12 py-6 border-t">
+        <p class="text-center text-gray-600">
+           文学院12班六组| 马克思主义原理课程作业 | 2025年10月
+        </p>
+    </footer>
+
+    <script>
+        
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            }
+            return label;
+        };
+
+        
+        const sharedTooltipOptions = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    },
+                    bodyFont: {
+                        family: 'Inter',
+                    },
+                    titleFont: {
+                        family: 'Inter',
+                    }
+                }
+            }
+        };
+
+        
+        const chartFontOptions = {
+            font: {
+                family: 'Inter',
+                size: 12,
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            const elderlyProfileCtx = document.getElementById('elderlyProfileChart').getContext('2d');
+            new Chart(elderlyProfileCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['失能/半失能老人', '自理老人'],
+                    datasets: [{
+                        label: '入住老人画像',
+                        data: [75, 25],
+                        backgroundColor: [
+                            '#FF6B6B', 
+                            '#118AB2', 
+                        ],
+                        borderColor: '#FFFFFF',
+                        borderWidth: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: chartFontOptions
+                        },
+                        tooltip: sharedTooltipOptions.plugins.tooltip
+                    }
+                }
+            });
+
+            
+            const staffProfileCtx = document.getElementById('staffProfileChart').getContext('2d');
+            new Chart(staffProfileCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['高中及以下学历', '高中以上学历'],
+                    datasets: [{
+                        label: '一线护工画像',
+                        data: [70, 30],
+                        backgroundColor: [
+                            '#FFD166', 
+                            '#06D6A0', 
+                        ],
+                        borderColor: '#FFFFFF',
+                        borderWidth: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: chartFontOptions
+                        },
+                        tooltip: sharedTooltipOptions.plugins.tooltip
+                    }
+                }
+            });
+
+            
+            const satisfactionCtx = document.getElementById('satisfactionChart').getContext('2d');
+            new Chart(satisfactionCtx, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        ['硬件设施与', '居住环境'], 
+                        ['员工服务态度', '与专业性'], 
+                        ['医疗护理与', '康复服务'], 
+                        ['文化娱乐与', '社交活动'], 
+                        '餐饮服务质量', 
+                        ['收费合理性', '与性价比']
+                    ],
+                    datasets: [{
+                        label: '满意度平均分 (满分5分)',
+                        data: [4.62, 4.55, 4.38, 3.91, 3.65, 3.40],
+                        backgroundColor: [
+                            '#06D6A0',
+                            '#06D6A0',
+                            '#118AB2',
+                            '#FFD166',
+                            '#FFD166',
+                            '#FF6B6B'
+                        ],
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 5,
+                            ticks: chartFontOptions
+                        },
+                        y: {
+                            ticks: chartFontOptions
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: sharedTooltipOptions.plugins.tooltip
+                    }
+                }
+            });
+
+            
+            const familyReasonsCtx = document.getElementById('familyReasonsChart').getContext('2d');
+            new Chart(familyReasonsCtx, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        ['看重专业的', '医疗护理能力'],
+                        ['子女工作繁忙', '无暇照顾'],
+                        ['社区和居家', '养老服务不完善'],
+                        '离家近，方便探视',
+                        '老人主动要求，为寻求陪伴'
+                    ],
+                    datasets: [{
+                        label: '家属选择比例 (%)',
+                        data: [72, 65, 41, 35, 18],
+                        backgroundColor: '#118AB2',
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: chartFontOptions
+                        },
+                        y: {
+                            ticks: chartFontOptions
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: sharedTooltipOptions.plugins.tooltip
+                    }
+                }
+            });
+
+            
+            const staffCrisisCtx = document.getElementById('staffCrisisChart').getContext('2d');
+            new Chart(staffCrisisCtx, {
+                type: 'radar',
+                data: {
+                    labels: [
+                        '薪酬水平 (低)', 
+                        '工作负荷 (高)', 
+                        '职业认同 (中)', 
+                        '流失倾向 (高)'
+                    ],
+                    datasets: [{
+                        label: '护工生存状态 (雷达图)',
+                        
+                        data: [20, 90, 40, 85], 
+                        fill: true,
+                        backgroundColor: 'rgba(255, 107, 107, 0.2)',
+                        borderColor: '#FF6B6B',
+                        pointBackgroundColor: '#FF6B6B',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#FF6B6B'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: {
+                                color: '#DDDDDD'
+                            },
+                            grid: {
+                                color: '#DDDDDD'
+                            },
+                            pointLabels: {
+                                font: {
+                                    family: 'Inter',
+                                    size: 13
+                                }
+                            },
+                            ticks: {
+                                backdropColor: 'transparent',
+                                display: false
+                            },
+                            min: 0,
+                            max: 100
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: sharedTooltipOptions.plugins.tooltip
+                    }
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>
